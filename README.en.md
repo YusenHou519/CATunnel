@@ -6,12 +6,18 @@
 
 [![Validate and package preview](https://github.com/YusenHou519/CATunnel/actions/workflows/validate.yml/badge.svg)](https://github.com/YusenHou519/CATunnel/actions/workflows/validate.yml)
 
-[Project website](https://yusenhou519.github.io/CATunnel/?lang=en) · [简体中文](README.md) · [User guide](docs/USAGE.en.md) · [Agent guide](AGENTS.md) · [Windows edition](windows/)
+[Project website](https://yusenhou519.github.io/CATunnel/?lang=en) · [简体中文](README.md) · [macOS user guide](docs/USAGE.en.md) · [Agent guide](AGENTS.md) · [Windows edition](windows/)
 
-A lightweight native macOS menu-bar app that lets remote tools such as Codex and Claude
-use your Mac's local proxy through an SSH tunnel.
+CATunnel lets remote tools such as Codex and Claude use the HTTP/mixed proxy already running on your Mac or Windows PC through an SSH reverse tunnel.
 
-`Remote tool → server loopback port → SSH tunnel → Mac local proxy → Internet`
+`Remote tool → server loopback port → SSH reverse tunnel → local HTTP/mixed proxy → Internet`
+
+## Choose an edition
+
+| Platform | Interface | Get started |
+| --- | --- | --- |
+| **macOS 13+** | Native menu-bar app | [Preview packages](https://github.com/YusenHou519/CATunnel/releases/tag/v0.6.1-preview.1) · [macOS user guide](docs/USAGE.en.md) |
+| **Windows x64** | WinForms desktop app with expandable server cards | [Windows source and build instructions](windows/README.md) |
 
 ## Project website and how it works
 
@@ -19,11 +25,15 @@ Visit the [bilingual project website](https://yusenhou519.github.io/CATunnel/?la
 for features, interface previews, setup instructions and downloads.
 
 **[Play the traffic animation →](https://yusenhou519.github.io/CATunnel/?lang=en#how-it-works)**
-Follow a request through the server entry, SSH tunnel and Mac proxy to its destination,
+Follow a request through the server entry, SSH tunnel and local proxy to its destination,
 then watch the response return. Pause, advance one step or replay at your own pace.
-This is an illustration; it does not send real network requests.
+The animation uses simulated traffic.
 
 ## Features
+
+Both editions support multiple servers, SSH configuration import, launch at login, reconnection after interruptions and wake, optional fixed entry, and reachability checks for OpenAI, Claude, and Google. Fixed entry requires Python 3.9+ on the remote server.
+
+### macOS
 
 - **Multiple servers:** add, edit, remove, and switch profiles from the top tabs.
 - **Automatic SSH sync:** off by default; when enabled, reads server parameters from `~/.ssh/config` at startup and while running. New profiles do not connect automatically.
@@ -35,12 +45,17 @@ This is an illustration; it does not send real network requests.
 - **Network checks:** OpenAI API, Claude, and Google reachability with optional Net.Coffee assessments; a Ping0 button opens its website in the default browser.
 - **Native menu-bar UI:** launch at login, adjustable panel width and font size, and a first-use guide.
 
-CATunnel requires an existing HTTP/mixed proxy. Starting a tunnel does not configure remote tools to use it.
+### Windows
+
+- Expand one server card at a time to edit settings or view fixed-entry controls, diagnostic reports, and connection logs.
+- Preview and select SSH configuration imports from the dashboard, or enable automatic sync. New profiles start disconnected.
+- View per-server diagnostic history and session logs, and use the [PowerShell management tools](windows/FixedEntry/README.md) to configure a Linux fixed-entry relay to start at boot.
+
+After connecting a tunnel, point the remote tool at the server's loopback proxy address.
 
 ## Interface preview
 
-Actual app screenshots in offline mode, with example servers and simulated results.
-The current UI is in Chinese. Click an image for full size.
+These macOS screenshots use example servers and simulated results. The interface is in Chinese. Click an image for full size.
 
 | Menu-bar panel | Startup and appearance |
 | :---: | :---: |
@@ -56,6 +71,8 @@ The current UI is in Chinese. Click an image for full size.
 </details>
 
 ## Install and get started
+
+### macOS
 
 Download **[v0.6.1-preview.1 (build 7)](https://github.com/YusenHou519/CATunnel/releases/tag/v0.6.1-preview.1)**:
 
@@ -89,7 +106,13 @@ Clicking the Ping0 button opens the observed exit IP's page
 in the default browser; historical IPs are labeled, and the homepage opens when no usable IP is available.
 The app no longer queries or parses Ping0. The browser uses the Mac's own network settings.
 
+### Windows
+
+On Windows x64, install the .NET 8 SDK and Windows OpenSSH Client, then [build CATunnel from source](windows/README.md). In the desktop app, add a server or scan your SSH configuration. Verify the host fingerprint and ports, connect, and run a proxy check.
+
 ## Experimental fixed entry
+
+The steps below apply to macOS. On Windows, open the Fixed Entry section in the server card and follow the [Windows fixed-entry instructions](windows/README.md#固定入口).
 
 This feature is **off by default**. Existing profiles continue to use direct SSH reverse forwarding.
 

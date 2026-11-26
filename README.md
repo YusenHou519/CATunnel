@@ -6,21 +6,32 @@
 
 [![构建与预览验证](https://github.com/YusenHou519/CATunnel/actions/workflows/validate.yml/badge.svg)](https://github.com/YusenHou519/CATunnel/actions/workflows/validate.yml)
 
-[项目主页](https://yusenhou519.github.io/CATunnel/?lang=zh) · [English](README.en.md) · [使用指南](docs/USAGE.md) · [Agent 指南](AGENTS.md) · [Windows 版](windows/)
+[项目主页](https://yusenhou519.github.io/CATunnel/?lang=zh) · [English](README.en.md) · [macOS 使用指南](docs/USAGE.md) · [Agent 指南](AGENTS.md) · [Windows 版](windows/)
 
-轻量级原生 macOS 菜单栏应用，让远端 Codex、Claude 等工具通过 SSH 隧道使用 Mac 上的本地代理。
+CATunnel 是 macOS 和 Windows 上的 SSH 反向隧道工具。它让远端 Codex、Claude 等工具通过 SSH 使用本机已有的 HTTP/mixed 代理。
 
-`远端工具 → 服务器回环端口 → SSH 隧道 → Mac 本地代理 → 外网`
+`远端工具 → 服务器回环端口 → SSH 反向隧道 → 本机 HTTP/mixed 代理 → 外网`
+
+## 选择版本
+
+| 平台 | 界面 | 获取方式 |
+| --- | --- | --- |
+| **macOS 13+** | 原生菜单栏应用 | [预览包](https://github.com/YusenHou519/CATunnel/releases/tag/v0.6.1-preview.1) · [macOS 使用指南](docs/USAGE.md) |
+| **Windows x64** | WinForms 桌面窗口，按服务器展开卡片 | [Windows 源码与构建说明](windows/README.md) |
 
 ## 项目主页与工作原理
 
 在[中英文项目主页](https://yusenhou519.github.io/CATunnel/?lang=zh)查看功能介绍、界面预览、快速开始和下载入口。
 
 **[播放工作原理动画 →](https://yusenhou519.github.io/CATunnel/?lang=zh#how-it-works)**
-跟随光点查看请求如何经过服务器入口、SSH 隧道和 Mac 代理到达目标服务，以及响应如何返回。
+跟随光点查看请求如何经过服务器入口、SSH 隧道和本机代理到达目标服务，以及响应如何返回。
 支持暂停、单步和重新播放；动画为流程示意，不会发起真实网络请求。
 
 ## 功能
+
+两版均支持多服务器管理、SSH 配置导入、登录启动、断线重连与唤醒恢复、固定入口，以及 OpenAI、Claude 和 Google 连通性检测。固定入口需要远端已有 Python 3.9+。
+
+### macOS
 
 - **多服务器管理**：新增、编辑、删除服务器，通过顶部页签切换。
 - **SSH 自动同步**：默认关闭；开启后在启动时和运行期间只读同步 `~/.ssh/config` 中的服务器参数，新增条目不自动连接。
@@ -32,11 +43,17 @@
 - **网络检测**：OpenAI API、Claude、Google 连通性与可选 Net.Coffee 评分；Ping0 按钮在默认浏览器打开网页查看。
 - **原生菜单栏体验**：登录时启动、面板宽度与字号调整、首次使用引导。
 
-CATunnel 需要已有的本地 HTTP/mixed 代理；开启隧道不会自动修改远端工具的代理配置。
+### Windows
+
+- 每次展开一张服务器卡片。设置、固定入口、诊断记录和日志都在卡片内查看。
+- 在主窗口预览并选择要导入的 SSH 配置，也可启用自动同步。新增条目默认保持断开。
+- 查看每台服务器的检测历史和会话日志，并按需使用 [PowerShell 管理工具](windows/FixedEntry/README.md) 配置 Linux 上的固定入口开机启动。
+
+配置好隧道后，将远端工具的代理地址指向服务器上的回环入口。
 
 ## 界面预览
 
-实际界面的离线截图，服务器和检测结果均为示例。点击可看原图。
+以下为 macOS 版的离线截图，服务器和检测结果均为示例。点击可看原图。
 
 | 菜单栏主面板 | 启动与外观设置 |
 | :---: | :---: |
@@ -52,6 +69,8 @@ CATunnel 需要已有的本地 HTTP/mixed 代理；开启隧道不会自动修�
 </details>
 
 ## 安装与快速开始
+
+### macOS
 
 下载 **[v0.6.1-preview.1（build 7）](https://github.com/YusenHou519/CATunnel/releases/tag/v0.6.1-preview.1)** 预览包：
 
@@ -81,7 +100,13 @@ API 可达不等于账号或模型可用；IP 评分默认关闭，仅供参考�
 点击 Ping0 按钮后，会在默认浏览器打开已检测到的出口 IP 页面；
 历史 IP 会标注，无可用 IP 时打开首页。应用不再自动查询或解析 Ping0；浏览器使用 Mac 自身的网络设置。
 
+### Windows
+
+在 Windows x64 上安装 .NET 8 SDK 和 Windows OpenSSH 客户端，按 [Windows 构建与使用说明](windows/README.md) 从源码构建。打开桌面窗口后，点击「添加服务器」或「扫描 SSH」，核对主机指纹和端口，再连接并点击「检测」。
+
 ## 固定入口模式（实验性）
+
+以下是 macOS 的操作步骤。Windows 用户可在服务器卡片内点击「固定入口」，详见 [Windows 固定入口说明](windows/README.md#固定入口)。
 
 此功能**默认关闭**，旧配置继续使用常规 SSH 反向转发。
 
