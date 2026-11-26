@@ -1,0 +1,9 @@
+/App/
+/build/
+bin/
+obj/
+__pycache__/
+profile.json
+tray-profiles.json
+tray-preferences.json
+*.log

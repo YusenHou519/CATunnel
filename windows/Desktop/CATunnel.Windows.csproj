@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>CATunnel.Windows</AssemblyName>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Update="tray-profiles.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <EmbeddedResource Include="..\FixedEntry\install.py" LogicalName="CATunnel.Windows.FixedEntry.install.py" />
+    <EmbeddedResource Include="..\FixedEntry\relay.py" LogicalName="CATunnel.Windows.FixedEntry.relay.py" />
+    <EmbeddedResource Include="..\FixedEntry\manage.py" LogicalName="CATunnel.Windows.FixedEntry.manage.py" />
+    <EmbeddedResource Include="..\FixedEntry\UPSTREAM-LICENSE.txt" LogicalName="CATunnel.Windows.FixedEntry.UPSTREAM-LICENSE.txt" />
+    <EmbeddedResource Include="FixedEntrySetup.py" LogicalName="CATunnel.Windows.FixedEntry.setup.py" />
+  </ItemGroup>
+</Project>

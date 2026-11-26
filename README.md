@@ -6,7 +6,7 @@
 
 [![构建与预览验证](https://github.com/YusenHou519/CATunnel/actions/workflows/validate.yml/badge.svg)](https://github.com/YusenHou519/CATunnel/actions/workflows/validate.yml)
 
-[项目主页](https://yusenhou519.github.io/CATunnel/?lang=zh) · [English](README.en.md) · [使用指南](docs/USAGE.md) · [Agent 指南](AGENTS.md)
+[项目主页](https://yusenhou519.github.io/CATunnel/?lang=zh) · [English](README.en.md) · [使用指南](docs/USAGE.md) · [Agent 指南](AGENTS.md) · [Windows 版](windows/)
 
 轻量级原生 macOS 菜单栏应用，让远端 Codex、Claude 等工具通过 SSH 隧道使用 Mac 上的本地代理。
 
