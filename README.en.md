@@ -110,6 +110,22 @@ The app no longer queries or parses Ping0. The browser uses the Mac's own networ
 
 On Windows x64, install the .NET 8 SDK and Windows OpenSSH Client, then [build CATunnel from source](windows/README.md). In the desktop app, add a server or scan your SSH configuration. Verify the host fingerprint and ports, connect, and run a proxy check.
 
+## Use two computers with one server
+
+Two computers can use the same SSH account. For simultaneous connections, give each computer a different, available **remote proxy port**.
+
+| Client | Proxy address on the server (example) | Local proxy port (example) |
+| --- | --- | --- |
+| Mac | `http://127.0.0.1:17892` | `7890` |
+| Windows | `http://127.0.0.1:17893` | `7890` |
+
+Each computer has its own local `7890`. Both direct SSH forwarding and fixed entry listen on the selected port on the server. A shared fixed entry can serve one active backend at a time.
+
+1. On the **Linux server**, run `ss -ltn 'sport = :17893'` to check the example port. If it is listening, verify what owns it. Reuse an existing fixed entry assigned to Windows after verifying it, or choose a free port.
+2. On **Windows**, disconnect the server in its card, open Settings (`设置`), set Remote proxy port (`远端代理端口`) to `17893`, and save. Set the local proxy port to the port the Windows proxy listens on.
+3. Changing the remote port clears the Windows profile's fixed-entry settings. For direct forwarding, connect and run a proxy check. To keep using fixed entry, open Fixed entry (`固定入口`), select the remote Python interpreter again, and choose Install and enable (`安装并启用`) for the new port. Then connect and run a proxy check.
+4. On Linux, set the matching proxy address for each tool's process or session. Use `http://127.0.0.1:17893` for Windows and `http://127.0.0.1:17892` for macOS. Both sessions share the account's shell configuration, so a global proxy change affects both.
+
 ## Experimental fixed entry
 
 The steps below apply to macOS. On Windows, open the Fixed Entry section in the server card and follow the [Windows fixed-entry instructions](windows/README.md#固定入口).
@@ -145,8 +161,7 @@ It uses an independent SSH session and does not install, reconnect, or change se
 passed, warning, failed, and skipped items; a listening port does not prove Internet access. Closing the panel or switching servers
 cancels the check without stopping the tunnel.
 
-Installation does not configure server boot startup. After a clean server restart, use the button again to start
-the existing installation. The relay cannot provide Internet access while the Mac is asleep, and existing TCP
+[Configure Linux boot startup separately](windows/FixedEntry/README.md#linux-开机启动). If the app reports the helper is unavailable after a server reboot, use **Check fixed entry** to inspect the relay and listener. If the runtime directory is clean, use **Install and enable** to restart the existing installation. If the installer reports leftover runtime files, have the operator verify the port and control socket are no longer listening and the helper is stopped, then back up the confirmed stale runtime files before retrying. The relay cannot provide Internet access while the Mac is asleep, and existing TCP
 requests do not move to a new channel; immediate recovery after every sleep is not guaranteed.
 See the [user guide](docs/USAGE.en.md) for detailed configuration, manual deployment, and limits.
 
